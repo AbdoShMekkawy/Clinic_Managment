@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AudioCare Clinic Management</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="login-container" style="display: none; align-items: center; justify-content: center; height: 100vh; background: var(--bg-body);">
+      <div class="card" style="width: 100%; max-width: 400px; text-align: center;">
+        <img src="logo.png" alt="Logo" style="height: 80px; margin-bottom: 1.5rem;" />
+        <h2 style="margin-bottom: 2rem;">AudioCare Clinic</h2>
+        <input type="text" id="loginUsername" placeholder="Username" style="width: 100%; margin-bottom: 1rem;" />
+        <input type="password" id="loginPassword" placeholder="Password" style="width: 100%; margin-bottom: 2rem;" />
+        <button class="btn btn-primary" style="width: 100%; padding: 0.75rem;" onclick="login()">Login</button>
+        <p id="loginError" style="color: var(--danger); margin-top: 1rem; display: none;"></p>
+      </div>
+    </div>
+
+    <div class="app-container" id="app-container" style="display: none;">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <span id="txt-title">AudioCare Clinic</span>
+          <img
+            src="logo.png"
+            alt="AudioCare Clinic Logo"
+            class="sidebar-logo"
+          />
+        </div>
+        <nav class="nav-links">
+          <a class="nav-item active" data-page="dashboard" id="nav-dashboard"
+            >Dashboard</a
+          >
+          <a class="nav-item" data-page="patients" id="nav-patients"
+            >Patients</a
+          >
+        </nav>
+        <div style="margin-top: auto">
+          <div class="lang-toggle" id="langToggleContainer" style="margin-bottom: 1rem;">
+            <div class="lang-btn" onclick="setLanguage('en')">EN</div>
+            <div class="lang-btn active" onclick="setLanguage('ar')">AR</div>
+          </div>
+          <button class="btn" style="width: 100%; background: #fee2e2; color: #b91c1c; border: none; padding: 0.5rem; justify-content: center;" onclick="logout()" id="logoutBtn">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="header">
+          <h1 id="page-title">Dashboard</h1>
+          <div id="header-actions"></div>
+        </header>
+
+        <div id="view-container">
+          <!-- Content will be injected here -->
+        </div>
+      </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-container"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
